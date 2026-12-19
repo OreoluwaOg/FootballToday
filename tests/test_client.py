@@ -34,14 +34,20 @@ class Test_Client:
     def setup_method(self,method):
         self.client = footballClient()
 
+    METHODS = [lambda x: x.getStandings("BL"),
+               lambda x: x.getFixtures("BL"),
+               lambda x: x.getTeamMatches(86)]
+    ENDPOINTS = ["competitions/BL/standings","competitions/BL/matches","teams/86/matches"]
+
+    @pytest.mark.parametrize("methods,endpoints",zip(METHODS,ENDPOINTS))
     @patch("src.client.requests.Session.get")
-    def test_getStandings(self,mock_get):
+    def test_endpoints(self,mock_get,methods,endpoints):
         mock_response = Mock()
         mock_response.status_code = 200
         mock_response.json.return_value = fake_response
         mock_get.return_value = mock_response
-        data = self.client.getStandings("BL")
-        mock_get.assert_called_once_with("https://api.football-data.org/v4/competitions/BL/standings"
+        data = methods(self.client)
+        mock_get.assert_called_once_with(f"https://api.football-data.org/v4/{endpoints}"
                                          ,params = None,timeout = 10)
         assert data == fake_response
 
