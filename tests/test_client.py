@@ -5,10 +5,6 @@ import requests
 
 # python -m pytest tests/test_client.py
 
-@pytest.fixture(autouse=True)
-def test_key(monkeypatch):
-    monkeypatch.setenv("API_KEY","test_key")
-
 fake_response = {"table": [
                 {
                     "position": 1,
