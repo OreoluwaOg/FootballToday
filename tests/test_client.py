@@ -5,27 +5,6 @@ import requests
 
 # python -m pytest tests/test_client.py
 
-fake_response = {"table": [
-                {
-                    "position": 1,
-                    "team": {
-                        "id": 65,
-                        "name": "Manchester City FC",
-                        "shortName": "Man City",
-                        "tla": "MCI",
-                        "crest": "https://crests.football-data.org/65.png"
-                    },
-                    "playedGames": 37,
-                    "form": "D,W,W,W,W",
-                    "won": 28,
-                    "draw": 6,
-                    "lost": 3,
-                    "points": 90,
-                    "goalsFor": 96,
-                    "goalsAgainst": 24,
-                    "goalDifference": 72
-                }]}
-
 class Test_Client:
     def setup_method(self,method):
         self.client = footballClient()
@@ -37,7 +16,7 @@ class Test_Client:
 
     @pytest.mark.parametrize("methods,endpoints",zip(METHODS,ENDPOINTS))
     @patch("src.client.requests.Session.get")
-    def test_endpoints(self,mock_get,methods,endpoints):
+    def test_endpoints(self,mock_get,methods,endpoints,fake_response):
         mock_response = Mock()
         mock_response.status_code = 200
         mock_response.json.return_value = fake_response
