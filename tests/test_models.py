@@ -1,9 +1,9 @@
 import pytest
-from src.models import League_Table, Team
+from src.models import League, Team , Match , Matches
 
 # python -m pytest tests/test_models.py
 
-expected = Team(
+expected_team = Team(
     name = "Manchester City FC",
     id = 65,
     position = 1,
@@ -17,10 +17,46 @@ expected = Team(
     goalDifference = 62
 )
 
+expected_first = Match(
+    id=1001,
+    homeTeam="Arsenal FC",
+    awayTeam="Chelsea FC",
+    homeScore=2,
+    awayScore=1,
+    matchDay=1,
+    status="FINISHED",
+    winner="HOME_TEAM",
+)
+
+expected_scheduled = Match(
+    id=1004,
+    homeTeam="Chelsea FC",
+    awayTeam="Liverpool FC",
+    homeScore=None,
+    awayScore=None,
+    matchDay=3,
+    status="SCHEDULED",
+    winner=None,
+)
+
 def test_League_Table(fake_response):
-    x = League_Table.from_api(fake_response)
-    assert x.teams[0] == expected
-    assert len(x.teams) == 4
-    assert [t.name for t in x.teams] == [
+    x = League.from_api(fake_response)
+    assert x.leagueTable[0] == expected_team
+    assert len(x.leagueTable) == 4
+    assert x.leagueCode == "BL1"
+    assert x.currentMatchday == 38
+    assert [t.name for t in x.leagueTable] == [
     "Manchester City FC", "Arsenal FC", "Liverpool FC", "Aston Villa FC"
 ]
+
+test_matchday = (1,1,2,3)
+test_winner = ("HOME_TEAM", "DRAW", "AWAY_TEAM", None)
+def test_season_fixtures(fake_matches):
+    x = Matches.from_api(fake_matches)
+    assert x.seasonFixtures[0] == expected_first
+    assert len(x.seasonFixtures) == 4
+    assert expected_scheduled in x.seasonFixtures
+    assert x.seasonFixtures[1].winner == "DRAW"
+    for i in range(len(x.seasonFixtures)):
+        assert x.seasonFixtures[i].matchDay == test_matchday[i]
+        assert x.seasonFixtures[i].winner == test_winner[i]
