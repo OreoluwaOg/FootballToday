@@ -5,12 +5,10 @@ import requests
 
 # python -m pytest tests/test_client.py
 
-@pytest.fixture
-def fake_key(monkeypatch):
-    monkeypatch.setattr(footballClient,"API_KEY","fake")
-
 class Test_Client:
-    def setup_method(self,method):
+    @pytest.fixture(autouse=True)
+    def fake_key(self,monkeypatch):
+        monkeypatch.setattr(footballClient,"API_KEY","fake")
         self.client = footballClient()
 
     METHODS = [lambda x: x.getStandings("BL"),
