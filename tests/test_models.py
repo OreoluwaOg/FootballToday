@@ -1,5 +1,6 @@
 import pytest
 from src.models import League, Team , Match , Matches
+from datetime import datetime,timezone
 
 # python -m pytest tests/test_models.py
 
@@ -24,6 +25,7 @@ expected_first = Match(
     homeScore=2,
     awayScore=1,
     matchDay=1,
+    matchDate=datetime(2026, 8, 22, 15, 0, tzinfo=timezone.utc),
     status="FINISHED",
     winner="HOME_TEAM",
 )
@@ -35,6 +37,7 @@ expected_scheduled = Match(
     homeScore=None,
     awayScore=None,
     matchDay=3,
+    matchDate=datetime(2026, 8, 22, 15, 0, tzinfo=timezone.utc),
     status="SCHEDULED",
     winner=None,
 )

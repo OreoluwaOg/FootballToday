@@ -118,6 +118,7 @@ def fake_matches():
             "matchday": 1,
             "homeTeam": {"id": 57, "name": "Arsenal FC"},
             "awayTeam": {"id": 61, "name": "Chelsea FC"},
+            "utcDate": "2026-08-22T15:00:00Z",
             "score": {
                 "winner": "HOME_TEAM",
                 "fullTime": {"home": 2, "away": 1},
@@ -128,6 +129,7 @@ def fake_matches():
             "status": "FINISHED",
             "matchday": 1,
             "homeTeam": {"id": 64, "name": "Liverpool FC"},
+            "utcDate": "2026-08-22T15:00:00Z",
             "awayTeam": {"id": 65, "name": "Manchester City FC"},
             "score": {
                 "winner": "DRAW",
@@ -140,6 +142,7 @@ def fake_matches():
             "matchday": 2,
             "homeTeam": {"id": 58, "name": "Aston Villa FC"},
             "awayTeam": {"id": 57, "name": "Arsenal FC"},
+            "utcDate": "2026-08-22T15:00:00Z",
             "score": {
                 "winner": "AWAY_TEAM",
                 "fullTime": {"home": 0, "away": 3},
@@ -151,6 +154,7 @@ def fake_matches():
             "matchday": 3,
             "homeTeam": {"id": 61, "name": "Chelsea FC"},
             "awayTeam": {"id": 64, "name": "Liverpool FC"},
+            "utcDate": "2026-08-22T15:00:00Z",
             "score": {
                 "winner": None,
                 "fullTime": {"home": None, "away": None},
