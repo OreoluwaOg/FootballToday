@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+from datetime import datetime
 
 @dataclass
 class Team:
@@ -54,6 +55,7 @@ class Match:
     homeScore: int | None
     awayScore: int | None
     matchDay: int
+    matchDate: datetime
     status: str
     winner: str | None
     @classmethod
@@ -66,6 +68,7 @@ class Match:
             awayTeam=match["awayTeam"]["name"],
             homeScore=match["score"]["fullTime"]["home"],
             awayScore=match["score"]["fullTime"]["away"],
+            matchDate=datetime.fromisoformat(match["utcDate"]),
             winner=match["score"]["winner"]
         )
 
