@@ -36,7 +36,7 @@ class footballClient:
                 if status != 429 and status <500:
                     raise
                 logger.warning("HTTP %d on %s (attempt %d)",status,endpoint,attempt)
-            if attempt < (self.RETRIES + 1):
+            if attempt < self.RETRIES:
                 sleep(2**(attempt-1))
         raise RuntimeError("Something Went Wrong")
 
@@ -49,5 +49,5 @@ class footballClient:
         return data
 
     def getTeamMatches(self,team_id,league):
-        data = self._getData(f"/teams/{team_id}/matches",params={"competition":league})
+        data = self._getData(f"/teams/{team_id}/matches",params={"competitions":league})
         return data
