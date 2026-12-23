@@ -105,3 +105,56 @@ def fake_response():
         ],
     }
     return fake_response
+
+@pytest.fixture
+def fake_matches():
+    fake_matches = {
+    "filters": {"season": "2026"},
+    "competition": {"id": 2021, "name": "Premier League", "code": "PL"},
+    "matches": [
+        {
+            "id": 1001,
+            "status": "FINISHED",
+            "matchday": 1,
+            "homeTeam": {"id": 57, "name": "Arsenal FC"},
+            "awayTeam": {"id": 61, "name": "Chelsea FC"},
+            "score": {
+                "winner": "HOME_TEAM",
+                "fullTime": {"home": 2, "away": 1},
+            },
+        },
+        {
+            "id": 1002,
+            "status": "FINISHED",
+            "matchday": 1,
+            "homeTeam": {"id": 64, "name": "Liverpool FC"},
+            "awayTeam": {"id": 65, "name": "Manchester City FC"},
+            "score": {
+                "winner": "DRAW",
+                "fullTime": {"home": 1, "away": 1},
+            },
+        },
+        {
+            "id": 1003,
+            "status": "FINISHED",
+            "matchday": 2,
+            "homeTeam": {"id": 58, "name": "Aston Villa FC"},
+            "awayTeam": {"id": 57, "name": "Arsenal FC"},
+            "score": {
+                "winner": "AWAY_TEAM",
+                "fullTime": {"home": 0, "away": 3},
+            },
+        },
+        {
+            "id": 1004,
+            "status": "SCHEDULED",
+            "matchday": 3,
+            "homeTeam": {"id": 61, "name": "Chelsea FC"},
+            "awayTeam": {"id": 64, "name": "Liverpool FC"},
+            "score": {
+                "winner": None,
+                "fullTime": {"home": None, "away": None},
+            },
+        },
+    ],}
+    return fake_matches
