@@ -30,14 +30,51 @@ class Team:
         )
 
 @dataclass
-class League_Table:
+class League:
     leagueName: str
+    leagueCode: str
     season: str
-    teams: list = field(default_factory=list)
+    leagueTable: list[Team]
+    currentMatchday: int
     @classmethod
     def from_api(cls,data):
         return cls(
             leagueName = data["competition"]["name"],
+            leagueCode = data["competition"]["code"],
             season = data["filters"]["season"],
-            teams = [Team.from_api(team) for team in data["standings"][0]["table"]]
+            currentMatchday = data["season"]["currentMatchday"],
+            leagueTable = [Team.from_api(team) for team in data["standings"][0]["table"]]
+        )
+
+@dataclass
+class Match:
+    id: int
+    homeTeam: str
+    awayTeam: str
+    homeScore: int | None
+    awayScore: int | None
+    matchDay: int
+    status: str
+    winner: str | None
+    @classmethod
+    def from_api(cls, match):
+        return cls(
+            id=match["id"],
+            status=match["status"],
+            matchDay=match["matchday"],
+            homeTeam=match["homeTeam"]["name"],
+            awayTeam=match["awayTeam"]["name"],
+            homeScore=match["score"]["fullTime"]["home"],
+            awayScore=match["score"]["fullTime"]["away"],
+            winner=match["score"]["winner"]
+        )
+
+@dataclass
+class Matches:
+    seasonFixtures : list[Match]
+    
+    @classmethod
+    def from_api(cls,data):
+        return cls(
+            seasonFixtures = [Match.from_api(mat) for mat in data["matches"]]
         )
