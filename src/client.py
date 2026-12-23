@@ -22,6 +22,8 @@ class footballClient:
 
         for attempt in range (1,self.RETRIES + 1):
             try:
+                if params:
+                    params = {k: v for k, v in params.items() if v is not None}
                 data = self.session.get(f"{self.BASE_URL}{endpoint}",params=params,timeout=10)
                 data.raise_for_status()
                 return data.json()
@@ -38,14 +40,14 @@ class footballClient:
                 sleep(2**(attempt-1))
         raise RuntimeError("Something Went Wrong")
 
-    def getStandings(self,league):
-        data = self._getData(f"/competitions/{league}/standings")
+    def getStandings(self,league,season=None):
+        data = self._getData(f"/competitions/{league}/standings",params={"season":season})
         return data
 
-    def getFixtures(self,league):
-        data = self._getData(f"/competitions/{league}/matches")
+    def getFixtures(self,league,season=None):
+        data = self._getData(f"/competitions/{league}/matches",params={"season":season})
         return data
 
-    def getTeamMatches(self,team_id):
-        data = self._getData(f"/teams/{team_id}/matches")
+    def getTeamMatches(self,team_id,league):
+        data = self._getData(f"/teams/{team_id}/matches",params={"competition":league})
         return data
