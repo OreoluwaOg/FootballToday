@@ -1,6 +1,7 @@
 import pytest
 from unittest.mock import patch,Mock
-from src.client import footballClient
+from pathlib import Path
+from src import client
 import requests
 
 # python -m pytest tests/test_client.py
@@ -8,15 +9,21 @@ import requests
 class Test_Client:
     @pytest.fixture(autouse=True)
     def setup_client(self,monkeypatch):
-        monkeypatch.setattr(footballClient,"API_KEY","fake")
-        self.client = footballClient()
+        monkeypatch.setattr(client.footballClient,"API_KEY","fake")
+        self.client = client.footballClient()
+
+    @pytest.fixture(autouse=True)
+    def isolated_cache(self,tmp_path, monkeypatch):
+        monkeypatch.setattr(client.cache, "cache_dir", lambda: tmp_path)
 
     METHODS = [lambda x: x.getStandings("BL"),
                lambda x: x.getMatches("BL"),]
     ENDPOINTS = ["competitions/BL/standings","competitions/BL/matches"]
     @pytest.mark.parametrize("methods,endpoints",zip(METHODS,ENDPOINTS))
     @patch("src.client.requests.Session.get")
-    def test_endpoints(self,mock_get,methods,endpoints,fake_response):
+    @patch("src.cache.save_data")
+    def test_endpoints(self,mock_save,mock_get,methods,endpoints,fake_response):
+        mock_save.return_value = None
         mock_response = Mock()
         mock_response.status_code = 200
         mock_response.json.return_value = fake_response
@@ -25,6 +32,24 @@ class Test_Client:
         mock_get.assert_called_once_with(f"https://api.football-data.org/v4/{endpoints}"
                                          ,params = {},timeout = 10)
         assert data == fake_response
+ 
+    @patch("src.client.requests.Session.get")
+    def test_get_cache(self,mock_get):
+        client.cache.save_data("standings_BL_current",["File Was Loaded"])
+        x = self.client.getStandings("BL")
+        assert x == ["File Was Loaded"]
+        assert mock_get.call_count == 0
+
+    @patch("src.client.requests.Session.get")
+    @patch("src.client.cache.load_data")
+    def test_not_get_cache(self,mock_load,mock_get,fake_response):
+        mock_response = Mock()
+        mock_response.status_code = 200
+        mock_response.json.return_value = fake_response
+        mock_get.return_value = mock_response
+        mock_load.return_value = None
+        self.client.getStandings("BL")
+        assert mock_get.call_count == 1
 
     @patch("src.client.requests.Session.get")
     @patch("src.client.sleep")
