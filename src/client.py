@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from os import getenv
 from time import sleep
 from pathlib import Path 
-import cache
+from src import cache
 import time
 
 load_dotenv()
@@ -23,7 +23,7 @@ class footballClient:
         self.session.headers.update({"X-Auth-Token" : self.API_KEY})
 
     def _get_cache(self,filename,ttl):
-        path =  cache.cache_dir() / filename
+        path =  cache.cache_dir() / f"{filename}.json"
         if not path.exists():
             return None
         if ttl <= time.time() - path.stat().st_mtime and ttl is not None:
