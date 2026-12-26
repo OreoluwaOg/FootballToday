@@ -3,7 +3,6 @@ import logging
 from dotenv import load_dotenv
 from os import getenv
 from time import sleep
-from pathlib import Path 
 from src import cache
 import time
 
@@ -14,7 +13,7 @@ class footballClient:
     API_KEY = getenv("API_KEY")
     BASE_URL = "https://api.football-data.org/v4"
     RETRIES = 3
-    HOUR = 60*60*1.5
+    TTL = 60*60*1.5
 
     def __init__(self):
         if not self.API_KEY:
@@ -26,7 +25,7 @@ class footballClient:
         path =  cache.cache_dir() / f"{filename}.json"
         if not path.exists():
             return None
-        if ttl <= time.time() - path.stat().st_mtime and ttl is not None:
+        if ttl is not None and ttl <= time.time() - path.stat().st_mtime:
             return None
         return cache.load_data(filename)
 
@@ -60,7 +59,7 @@ class footballClient:
             filename = f"standings_{league}_current"
         else:
             filename = f"standings_{league}_{season}"
-        ttl = self.HOUR if season is None else None
+        ttl = self.TTL if season is None else None
         data = self._getData(f"/competitions/{league}/standings",filename,ttl,params={"season":season})
         return data
 
@@ -69,6 +68,6 @@ class footballClient:
             filename = f"matches_{league}_current"
         else:
             filename = f"matches_{league}_{season}" 
-        ttl = self.HOUR if season is None else None
+        ttl = self.TTL if season is None else None
         data = self._getData(f"/competitions/{league}/matches",filename,ttl,params={"season":season})
         return data
