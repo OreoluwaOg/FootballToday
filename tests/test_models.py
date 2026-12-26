@@ -28,6 +28,8 @@ expected_first = Match(
     matchDate=datetime(2026, 8, 22, 15, 0, tzinfo=timezone.utc),
     status="FINISHED",
     winner="HOME_TEAM",
+    homeTeamId=57,
+    awayTeamId=61,
 )
 
 expected_scheduled = Match(
@@ -40,6 +42,8 @@ expected_scheduled = Match(
     matchDate=datetime(2026, 8, 22, 15, 0, tzinfo=timezone.utc),
     status="SCHEDULED",
     winner=None,
+    homeTeamId=61,
+    awayTeamId=64,
 )
 
 def test_League_Table(fake_response):

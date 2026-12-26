@@ -52,6 +52,8 @@ class Match:
     id: int
     homeTeam: str
     awayTeam: str
+    homeTeamId : int
+    awayTeamId : int
     homeScore: int | None
     awayScore: int | None
     matchDay: int
@@ -66,6 +68,8 @@ class Match:
             matchDay=match["matchday"],
             homeTeam=match["homeTeam"]["name"],
             awayTeam=match["awayTeam"]["name"],
+            homeTeamId=match["homeTeam"]["id"],
+            awayTeamId=match["awayTeam"]["id"],
             homeScore=match["score"]["fullTime"]["home"],
             awayScore=match["score"]["fullTime"]["away"],
             matchDate=datetime.fromisoformat(match["utcDate"]),
