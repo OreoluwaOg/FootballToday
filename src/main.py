@@ -2,6 +2,9 @@ import requests
 
 from src import display, fixtures, league_table
 from src.client import footballClient
+import logging
+
+logging.basicConfig(level="WARNING")
 
 # python -m src.main  -- Run
 
