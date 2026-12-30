@@ -43,15 +43,18 @@ class footballClient:
                 return data.json()
             except requests.exceptions.ConnectionError:
                 logger.warning("Connection error on %s (attempt %d)",endpoint,attempt)
+                timer = 2
             except requests.exceptions.Timeout:
                 logger.warning("Timeout on %s (attempt %d)",endpoint,attempt)
+                timer = 2
             except requests.exceptions.HTTPError as e:
                 status = e.response.status_code
                 if status != 429 and status <500:
                     raise
                 logger.warning("HTTP %d on %s (attempt %d)",status,endpoint,attempt)
+                timer = 5
             if attempt < self.RETRIES:
-                sleep(2**(attempt-1))
+                sleep(timer**(attempt-1))
         raise RuntimeError("Something Went Wrong")
 
     def getStandings(self,league,season=None):
