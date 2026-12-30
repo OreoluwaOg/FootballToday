@@ -2,6 +2,10 @@ import pytest
 from src import client
 from unittest.mock import Mock
 
+@pytest.fixture(autouse=True)
+def fake_key(monkeypatch):
+    monkeypatch.setattr(client.footballClient,"API_KEY","fake")
+
 @pytest.fixture
 def mock_client(fake_response,fake_matches):
     fake_client = Mock(spec=client.footballClient)
