@@ -142,3 +142,27 @@ def test_league_menu_HTTPError_past_season(mock_input,mock_get_league,mock_get_f
     assert "HTTP 403" in capsys.readouterr().out
     assert mock_get_fixtures.call_count == 2
     assert mock_get_league.call_count == 3
+
+@patch("src.main.league_table")
+@patch("src.main.fixtures")
+@patch("src.main.ask_number")
+@patch("builtins.input",side_effect = ["s","b"])
+def test_league_menu_get_past_season(mock_input,mock_number,mock_fixture,mock_league,fake_matches,fake_response):
+    mock_number.return_value = 2025
+    mock_fixture.get_fixtures.return_value = Matches.from_api(fake_matches)
+    mock_league.get_league.return_value = League.from_api(fake_response)
+    mock_client = Mock()
+    main.league_menu(mock_client,"BL")
+    mock_league.get_league.assert_called_with(mock_client,"BL",2025)
+
+@patch("src.main.league_table")
+@patch("src.main.fixtures")
+@patch("src.main.ask_number")
+@patch("builtins.input",side_effect = ["s","b"])
+def test_league_menu_get_current_season(mock_input,mock_number,mock_fixture,mock_league,fake_matches,fake_response):
+    mock_number.return_value = 2026
+    mock_fixture.get_fixtures.return_value = Matches.from_api(fake_matches)
+    mock_league.get_league.return_value = League.from_api(fake_response)
+    mock_client = Mock()
+    main.league_menu(mock_client,"BL")
+    mock_league.get_league.assert_called_with(mock_client,"BL",None)
