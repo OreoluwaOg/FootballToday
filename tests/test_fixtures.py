@@ -5,12 +5,6 @@ from unittest.mock import Mock
 
 # python -m pytest tests/test_fixtures.py
 
-@pytest.fixture
-def mock_client(fake_matches):
-    fake_client = Mock(spec=client.footballClient)
-    fake_client.getMatches.return_value = fake_matches
-    return fake_client
-
 def match(id, day, date, home=1, away=2, status="FINISHED"):
     played = status in fx.PLAYED
     return fx.Match(

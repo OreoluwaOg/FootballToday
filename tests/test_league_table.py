@@ -24,11 +24,6 @@ first = {
     }
 
 # python -m pytest tests/test_league_table.py
-@pytest.fixture
-def mock_client(fake_response):
-    fake_client = Mock(spec=client.footballClient)
-    fake_client.getStandings.return_value = fake_response
-    return fake_client
 
 def test_get_league(mock_client,fake_response):
     code = fake_response["competition"]["code"]

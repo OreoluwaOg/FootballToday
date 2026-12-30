@@ -1,4 +1,13 @@
 import pytest
+from src import client
+from unittest.mock import Mock
+
+@pytest.fixture
+def mock_client(fake_response,fake_matches):
+    fake_client = Mock(spec=client.footballClient)
+    fake_client.getStandings.return_value = fake_response
+    fake_client.getMatches.return_value = fake_matches
+    return fake_client
 
 @pytest.fixture
 def fake_response():
