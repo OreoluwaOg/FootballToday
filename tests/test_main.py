@@ -3,8 +3,13 @@ from src import main
 from src.models import League , Matches , Team
 from unittest.mock import patch, Mock , call
 import requests
+from types import SimpleNamespace
 
 # python -m pytest tests/test_main.py
+
+@pytest.fixture
+def no_league():
+    return SimpleNamespace(leagueTable = None)
 
 expected_team = Team(
     name = "Manchester City FC",
@@ -50,12 +55,17 @@ def test_team_menu_old_season(mock_fixtures,mock_display,mock_input,mock_get_tea
     assert mock_display.show_team.call_count == 1
     mock_display.show_matches.assert_called_once_with("All fixtures", team_matches)
 
+@patch("src.main.league_table.get_team_by_position")
+def test_team_menu_fail_bad_API_data(mock_get_team,no_league):
+    main.team_menu(no_league,Mock(),Mock())
+    mock_get_team.assert_not_called()
+
 @patch("builtins.input",side_effect = ["1","y"])
 @patch("src.main.fixtures")
 @patch("src.main.display")
 @patch("src.main.league_table.get_team_by_position")
-def test_team_menu_current_season(mock_get_league,mock_display,mock_fixtures,mock_input,fake_response,fake_matches):
-    mock_get_league.return_value = expected_team
+def test_team_menu_current_season(mock_get_team,mock_display,mock_fixtures,mock_input,fake_response,fake_matches):
+    mock_get_team.return_value = expected_team
     mock_fixtures.by_team.return_value = Matches.from_api(fake_matches).seasonFixtures
     fake_league = League.from_api(fake_response)
     fake_fixtures = Matches.from_api(fake_matches)
@@ -188,4 +198,4 @@ def test_main_menu_invalid_input(mock_get_league,mock_input,fake_response,capsys
 def test_main_menu_valid_input(mock_get_league,mock_input,fake_response,capsys):
     mock_get_league.return_value = League.from_api(fake_response)
     main.main()
-    mock_get_league.call_count == 1
+    assert mock_get_league.call_count == 1
