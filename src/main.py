@@ -35,7 +35,7 @@ def team_menu(league, matches, is_current):
         display.show_matches("All fixtures", team_matches)
         return
     display.show_matches("Last 5 matches", fixtures.last_played(team_matches))
-    if input("See all fixtures? (y/n): ").strip().lower() == "y":
+    if input("See all fixtures? (y for yes, any key for no): ").strip().lower() == "y":
         display.show_matches("All fixtures", team_matches)
 
 
@@ -66,7 +66,11 @@ def league_menu(client, code):
             if choice == "t":
                 team_menu(league, matches, season is None)
             elif choice == "w":
-                week = ask_number("Game week: ", 1, fixtures.last_matchweek(matches))
+                maxWeek = fixtures.last_matchweek(matches)
+                if maxWeek == 0:
+                    print("Couldn't get Match Data")
+                    continue
+                week = ask_number("Game week: ", 1, maxWeek)
                 display.show_matches(f"Game week {week}", fixtures.by_matchweek(matches, week))
             elif choice == "s":
                 year = ask_number(f"Season start year ({current_year-3}-{current_year}): ", current_year-3, current_year)
