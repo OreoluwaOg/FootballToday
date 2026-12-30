@@ -2,13 +2,13 @@ import pytest
 from unittest.mock import patch,Mock
 from src import client
 import requests
-
+from os import utime
 # python -m pytest tests/test_client.py
 
 class Test_Client:
     @pytest.fixture(autouse=True)
     def setup_client(self,monkeypatch):
-        monkeypatch.setattr(client.footballClient,"API_KEY","fake")
+        #monkeypatch.setattr(client.footballClient,"API_KEY","fake")
         self.client = client.footballClient()
 
     @pytest.fixture(autouse=True)
@@ -31,13 +31,26 @@ class Test_Client:
         mock_get.assert_called_once_with(f"https://api.football-data.org/v4/{endpoints}"
                                          ,params = {},timeout = 10)
         assert data == fake_response
- 
+
     @patch("src.client.requests.Session.get")
     def test_get_cache(self,mock_get):
         client.cache.save_data("standings_BL_current",["File Was Loaded"])
         x = self.client.getStandings("BL")
         assert x == ["File Was Loaded"]
         assert mock_get.call_count == 0
+
+    @patch("src.client.cache.load_data")
+    @patch("src.client.requests.Session.get")
+    def test_refresh_cache(self,mock_get,mock_load,tmp_path):
+        atime = 90
+        mtime = 60
+        fake = tmp_path / "standings_BL1_current.json"
+        fake.write_text("Empty",encoding="UTF-8")
+        utime(fake,times=(atime,mtime))
+        mock_get.return_value.json.return_value = {"name":"fahh"}
+        self.client.getStandings("BL")
+        mock_load.assert_not_called()
+        mock_get.assert_called_once()
 
     @patch("src.client.requests.Session.get")
     @patch("src.client.cache.load_data")
