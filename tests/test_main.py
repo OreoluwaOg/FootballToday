@@ -166,3 +166,26 @@ def test_league_menu_get_current_season(mock_input,mock_number,mock_fixture,mock
     mock_client = Mock()
     main.league_menu(mock_client,"BL")
     mock_league.get_league.assert_called_with(mock_client,"BL",None)
+
+@patch("builtins.input",side_effect = ["1","q"])
+@patch("src.main.league_menu")
+def test_main_menu_runtime_error(mock_get_league,mock_input,capsys):
+    error = RuntimeError("Error")
+    mock_get_league.side_effect = error
+    main.main()
+    assert "Error" in capsys.readouterr().out
+
+@patch("builtins.input",side_effect = ["6","q"])
+@patch("src.main.league_menu")
+def test_main_menu_invalid_input(mock_get_league,mock_input,fake_response,capsys):
+    mock_get_league.return_value = League.from_api(fake_response)
+    main.main()
+    assert "Invalid choice." in capsys.readouterr().out
+    assert mock_get_league.call_count == 0
+
+@patch("builtins.input",side_effect = ["3","q"])
+@patch("src.main.league_menu")
+def test_main_menu_valid_input(mock_get_league,mock_input,fake_response,capsys):
+    mock_get_league.return_value = League.from_api(fake_response)
+    main.main()
+    mock_get_league.call_count == 1

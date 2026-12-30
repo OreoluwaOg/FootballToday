@@ -79,7 +79,6 @@ def league_menu(client, code):
             elif choice == "b":
                 return
 
-
 def main():
     client = footballClient()
     while True:
@@ -96,7 +95,6 @@ def main():
             league_menu(client, LEAGUES[choice][1])
         except RuntimeError as e:
             print(e)
-
 
 if __name__ == "__main__":
     main()
