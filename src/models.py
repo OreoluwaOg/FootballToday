@@ -44,7 +44,9 @@ class League:
             leagueCode = data["competition"]["code"],
             season = data["filters"]["season"],
             currentMatchday = data["season"]["currentMatchday"],
-            leagueTable = [Team.from_api(team) for team in data["standings"][0]["table"]]
+            leagueTable = [Team.from_api(team) 
+                           for standing in data["standings"][:1]
+                           for team in standing["table"]]
         )
 
 @dataclass
