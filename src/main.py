@@ -35,7 +35,7 @@ def team_menu(league, matches, is_current):
         display.show_matches("All fixtures", team_matches)
         return
     display.show_matches("Last 5 matches", fixtures.last_played(team_matches))
-    if input("See all fixtures? (y for yes, any key for no): ").strip().lower() == "y":
+    if input("See all fixtures? [y/N]: ").strip().lower() == "y":
         display.show_matches("All fixtures", team_matches)
 
 
