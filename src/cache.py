@@ -13,4 +13,7 @@ def load_data(cache_path):
     path = cache_dir() / f"{cache_path}.json"
     if not path.exists():
         return None
-    return json.loads(path.read_text(encoding="UTF-8"))
+    try:
+        return json.loads(path.read_text(encoding="UTF-8"))
+    except json.JSONDecodeError:
+        return None
