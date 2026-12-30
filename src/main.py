@@ -24,6 +24,9 @@ def ask_number(prompt, low, high):
         print(f"Enter a number from {low} to {high}.")
 
 def team_menu(league, matches, is_current):
+    if not league.leagueTable:
+        print("No table available yet.")
+        return
     position = ask_number("Team position: ", 1, len(league.leagueTable))
     team = league_table.get_team_by_position(league, position)
     if team is None:
